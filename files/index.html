@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terra &amp; Clay — Handmade Ceramics</title>
+<meta name="description" content="Small-batch handmade ceramics: mugs, bowls, vases, and planters.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <nav class="wrap">
+    <a href="index.html" class="logo"><span class="stamp">T&amp;C</span> Terra &amp; Clay</a>
+    <div class="nav-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search mugs, bowls, vases…" aria-label="Search products">
+    </div>
+    <button class="cart-btn" id="cartOpenBtn" aria-haspopup="dialog" aria-controls="cartDrawer">
+      Cart <span class="count" id="cartCount">0</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Small-batch &amp; kiln-fired</p>
+    <h1>Tableware and planters, thrown by hand in small batches.</h1>
+    <p>Every glaze is mixed in-house, so no two pieces are ever quite the same. Free shipping on orders over $75.</p>
+  </section>
+
+  <div class="wrap shop">
+    <aside class="filters" aria-label="Filter products">
+      <h3>Filter</h3>
+
+      <fieldset class="filter-group" id="categoryFilters">
+        <legend>Category</legend>
+        <!-- injected by script.js -->
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend>Max price</legend>
+        <div class="price-range">
+          <input type="range" id="priceRange" min="0" max="120" step="5" value="120">
+          <span class="value" id="priceValue">Up to $120</span>
+        </div>
+      </fieldset>
+
+      <button class="reset-filters" id="resetFilters" type="button">Reset filters</button>
+    </aside>
+
+    <div class="shop-main">
+      <div class="toolbar">
+        <p class="result-count" id="resultCount">Showing all products</p>
+        <select class="sort-select" id="sortSelect" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A–Z</option>
+          <option value="rating-desc">Rating: Highest</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite">
+        <!-- injected by script.js -->
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Terra &amp; Clay Studio.</span>
+    <span>Made and shipped from Bihar, India</span>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-head">
+    <h3>Your cart</h3>
+    <button class="close-btn" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <!-- injected by script.js -->
+  </div>
+  <div class="cart-summary">
+    <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+    <div class="summary-row"><span>Shipping</span><span id="cartShipping">$0.00</span></div>
+    <div class="summary-row total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Go to checkout</button>
+  </div>
+</aside>
+
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script src="script.js" defer></script>
+</body>
+</html>

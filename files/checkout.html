@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Terra &amp; Clay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <nav class="wrap">
+    <a href="index.html" class="logo"><span class="stamp">T&amp;C</span> Terra &amp; Clay</a>
+    <span></span>
+    <a href="index.html" class="cart-btn" style="text-decoration:none;">← Back to shop</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <div id="checkoutView" class="checkout-grid">
+    <div>
+      <h2>Checkout</h2>
+      <form id="checkoutForm" novalidate>
+        <div class="form-section">
+          <h4>Contact</h4>
+          <div class="form-row single">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4>Shipping address</h4>
+          <div class="form-row">
+            <div class="field">
+              <label for="firstName">First name</label>
+              <input type="text" id="firstName" name="firstName" required autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="lastName">Last name</label>
+              <input type="text" id="lastName" name="lastName" required autocomplete="family-name">
+            </div>
+          </div>
+          <div class="form-row single">
+            <div class="field">
+              <label for="address">Address</label>
+              <input type="text" id="address" name="address" required autocomplete="street-address">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" required autocomplete="address-level2">
+            </div>
+            <div class="field">
+              <label for="postal">Postal code</label>
+              <input type="text" id="postal" name="postal" required autocomplete="postal-code">
+            </div>
+          </div>
+          <div class="form-row single">
+            <div class="field">
+              <label for="country">Country</label>
+              <select id="country" name="country" required autocomplete="country">
+                <option value="">Select a country</option>
+                <option>India</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>Canada</option>
+                <option>Australia</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4>Payment</h4>
+          <div class="form-row single">
+            <div class="field">
+              <label for="cardNumber">Card number</label>
+              <input type="text" id="cardNumber" name="cardNumber" placeholder="•••• •••• •••• ••••" required inputmode="numeric" maxlength="19">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="cardExpiry">Expiry</label>
+              <input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM/YY" required maxlength="5">
+            </div>
+            <div class="field">
+              <label for="cardCvc">CVC</label>
+              <input type="text" id="cardCvc" name="cardCvc" placeholder="•••" required inputmode="numeric" maxlength="4">
+            </div>
+          </div>
+        </div>
+
+        <p class="form-status" id="checkoutStatus" role="status" aria-live="polite" style="font-family:var(--font-mono);color:var(--rust);min-height:1.2em;"></p>
+      </form>
+    </div>
+
+    <aside class="order-summary">
+      <h4>Order summary</h4>
+      <div id="orderLines"><!-- injected --></div>
+      <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">$0.00</span></div>
+      <div class="summary-row"><span>Shipping</span><span id="sumShipping">$0.00</span></div>
+      <div class="summary-row total"><span>Total</span><span id="sumTotal">$0.00</span></div>
+      <button class="place-order-btn" id="placeOrderBtn" type="submit" form="checkoutForm">Place order</button>
+    </aside>
+  </div>
+
+  <div id="confirmView" class="order-confirm" style="display:none;">
+    <div class="stamp-big">✓</div>
+    <h2>Order placed</h2>
+    <p id="confirmText">Thanks for your order — a confirmation has been sent to your email.</p>
+    <a href="index.html" class="btn primary" style="display:inline-block;padding:13px 26px;border-radius:999px;background:var(--ink);color:var(--stone);text-decoration:none;font-family:var(--font-mono);font-weight:600;">Continue shopping</a>
+  </div>
+
+  <div id="emptyCartView" class="order-confirm" style="display:none;">
+    <h2>Your cart is empty</h2>
+    <p>Add a piece or two from the shop before checking out.</p>
+    <a href="index.html" style="display:inline-block;padding:13px 26px;border-radius:999px;background:var(--ink);color:var(--stone);text-decoration:none;font-family:var(--font-mono);font-weight:600;">Go to shop</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Terra &amp; Clay Studio.</span>
+    <span>Made and shipped from Bihar, India</span>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script src="checkout.js" defer></script>
+</body>
+</html>
